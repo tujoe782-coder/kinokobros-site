@@ -1,1 +1,78 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Kinoko Bros — Auth</title></head><body><p>Authorization complete. You can close this window.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinoko Bros — Authorization</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.7;color:#333}
+h1{font-size:1.5em}a{color:#b5651d}
+.card{border:1px solid #eee;border-radius:10px;padding:20px 22px;margin-top:20px;background:#fafafa}
+.ok{color:#2e7d32}.err{color:#c62828}
+label{display:block;font-size:.8em;color:#888;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.val{display:flex;gap:8px}
+input[readonly]{flex:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;padding:9px 11px;border:1px solid #ddd;border-radius:7px;background:#fff;color:#333}
+button{font-size:.85em;padding:9px 14px;border:0;border-radius:7px;background:#b5651d;color:#fff;cursor:pointer;white-space:nowrap}
+button:hover{background:#9a5417}
+.muted{font-size:.85em;color:#888}
+footer{margin-top:48px;font-size:.85em;color:#888}
+</style>
+</head>
+<body>
+<h1>🍄 Kinoko Bros — Authorization</h1>
+<div id="out" class="card">
+  <p class="muted">Waiting for the authorization result…</p>
+</div>
+<p class="muted" style="margin-top:22px">This page belongs to the first-party <strong>Kinoko Bros Publisher</strong> tool. It only completes the sign-in for our own brand account. <a href="../index.html">Home</a></p>
+<footer>© 2026 Kinoko Bros. All rights reserved.</footer>
+
+<script>
+(function () {
+  var q = new URLSearchParams(window.location.search);
+  var out = document.getElementById("out");
+
+  function field(labelText, value) {
+    var wrap = document.createElement("div");
+    var lab = document.createElement("label");
+    lab.textContent = labelText;
+    var row = document.createElement("div");
+    row.className = "val";
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.readOnly = true;
+    inp.value = value;
+    var btn = document.createElement("button");
+    btn.textContent = "Copy";
+    btn.addEventListener("click", function () {
+      inp.select();
+      try { navigator.clipboard.writeText(value); } catch (e) { document.execCommand("copy"); }
+      btn.textContent = "Copied ✓";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+    });
+    row.appendChild(inp);
+    row.appendChild(btn);
+    wrap.appendChild(lab);
+    wrap.appendChild(row);
+    return wrap;
+  }
+
+  var error = q.get("error");
+  var code = q.get("code");
+
+  if (error) {
+    out.innerHTML = "<h2 class='err'>Authorization failed</h2>";
+    out.appendChild(field("Error", error));
+    if (q.get("error_description")) out.appendChild(field("Description", q.get("error_description")));
+    out.insertAdjacentHTML("beforeend", "<p class='muted'>Close this window and run the tool again.</p>");
+  } else if (code) {
+    out.innerHTML = "<h2 class='ok'>Authorization successful ✅</h2><p class='muted'>Copy the code below and paste it back into the Kinoko Bros Publisher tool to finish sign-in.</p>";
+    out.appendChild(field("Authorization code", code));
+    if (q.get("state")) out.appendChild(field("State", q.get("state")));
+    if (q.get("scopes")) out.appendChild(field("Granted scopes", q.get("scopes")));
+  } else {
+    out.innerHTML = "<p class='muted'>No authorization result found in this URL. This page is opened automatically after you approve access on TikTok or Instagram.</p>";
+  }
+})();
+</script>
+</body>
+</html>
