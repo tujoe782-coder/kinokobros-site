@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你的八字像三國裡的誰？｜恁老師</title>
+<meta name="description" content="輸入生日，看你的日主像三國裡的誰，還有他在職場最常踩的坑。">
+<style>
+:root{--red:#b3261e;--ink:#1d1b19;--paper:#f6f1e7;--line:#d9cfbd}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+main{max-width:520px;margin:0 auto;padding:28px 20px 60px}
+.brand{font-size:14px;letter-spacing:.08em;color:var(--red);font-weight:700}
+h1{font-size:28px;line-height:1.35;margin:6px 0 8px}
+p.lead{margin:0 0 22px;color:#4a4540}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=date]{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;margin-top:10px}
+button,.btn{display:block;width:100%;margin-top:18px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:12px;background:var(--red);color:#fff;text-align:center;text-decoration:none;cursor:pointer}
+#out{display:none;margin-top:28px;border-top:2px solid var(--ink);padding-top:20px}
+.stem{font-size:15px;color:#6b645c}
+.who{font-size:34px;font-weight:800;margin:2px 0 14px}
+.row{margin:14px 0}.row b{display:block;color:var(--red);font-size:14px;letter-spacing:.05em}
+.hook{margin-top:26px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.note{font-size:13px;color:#7a736a;margin-top:26px}
+</style></head><body><main>
+<div class="brand">恁老師｜三國職場生存課</div>
+<h1>你的八字，<br>像三國裡的誰？</h1>
+<p class="lead">輸入生日，看你的「日主」對到哪一個三國人物，還有他在職場最常踩的那個坑。</p>
+<label for="d">你的生日（國曆）</label>
+<input id="d" type="date" min="1930-01-01" max="2015-12-31" value="1990-01-01">
+<label class="chk"><input id="late" type="checkbox"> 我是晚上 11 點以後出生的</label>
+<button id="go">看我像誰</button>
+<section id="out" aria-live="polite">
+<div class="stem" id="stem"></div><div class="who" id="who"></div>
+<div class="row"><b>你像他的地方</b><span id="like"></span></div>
+<div class="row"><b>他在職場最常踩的坑</b><span id="trap"></span></div>
+<div class="row"><b>所以你該怎麼做</b><span id="do"></span></div>
+<div class="hook"><b>這只是你的日主。</b><br>2027 年你的工作運、財運、要提防哪一種同事？完整解讀一次 NT$300。
+<a class="btn" id="buy" href="https://ig.me/m/nlaoshi.sanguo" target="_blank" rel="noopener">私訊恁老師：我要 2027 完整解讀</a></div>
+<p class="note">生日只在你的手機上計算，不會傳到任何地方。標《演義》的是小說情節，不是正史。命理僅供娛樂參考。</p>
+</section>
+<p class="note">完整三國說書：YouTube「恁老師」</p>
+</main>
+<script src="lunar.js"></script>
+<script>
+const C={"甲": {"wx": "木", "who": "劉備", "like": "你靠的不是資源，是人家願意跟你——三顧茅廬那種肯把姿態放低的人。", "trap": "太講義氣，兄弟一出事就不看局勢：關羽被殺，他不聽勸硬打東吳，夷陵一把火燒光家底。", "do": "情義留給人，決策留給數字；氣頭上的決定，先睡一晚再簽。"}, "乙": {"wx": "木", "who": "孫權", "like": "你很會守、很會用人，接下爸爸跟哥哥留下的攤子還能越做越大。", "trap": "太想保住現有的，關鍵時刻反覆：赤壁前群臣喊降，他猶豫到要拔刀砍桌角才下決心。", "do": "大事先定底線，底線一定就別再回頭開會。"}, "丙": {"wx": "火", "who": "關羽", "like": "你能力強、氣場大，一個人就能扛下整條戰線。", "trap": "傲：瞧不起東吳、跟同事處不好，大意失荊州，最後敗走麥城。", "do": "本事讓你上位，人緣讓你留下來；對看不起的人，客氣一點不會少塊肉。"}, "丁": {"wx": "火", "who": "諸葛亮", "like": "你是那個把細節想到最後一步、大家都靠你的人。", "trap": "事必躬親，什麼都自己扛：罰二十棍以上的公文都親自看，最後累死在五丈原。", "do": "把工作交出去，才是真本事；先挑一件你一直不放手的事，這週交給別人。"}, "戊": {"wx": "土", "who": "曹操", "like": "你務實、敢拍板，人才只要有用你都敢收。", "trap": "疑心太重、話說太滿：赤壁前自信滿滿，連環船一把火燒掉大半；夢中殺人那種多疑，身邊人只敢報喜。", "do": "讓身邊有一個敢跟你說「不」的人，而且他說完你不記仇。"}, "己": {"wx": "土", "who": "魯肅", "like": "你是公司裡最會協調、最願意吃虧把事情談成的人。", "trap": "好人當太久被當工具：借荊州給劉備，一次次去討、一次次被打太極，回來還被說太軟。", "do": "善意要配合約；答應幫忙之前，先把「什麼時候還、怎麼還」講清楚。"}, "庚": {"wx": "金", "who": "趙雲", "like": "你可靠、穩、交給你的事一定做到，長坂坡單騎救主那種人。", "trap": "太低調，功勞都被別人記走：一輩子功高，封號卻一直排在別人後面。", "do": "做到的事要說出來；每個月跟老闆報一次你搞定了什麼，用數字講。"}, "辛": {"wx": "金", "who": "周瑜", "like": "你聰明、有品味、什麼都想做到最好。", "trap": "太在意被比下去：《演義》裡被孔明一次次搶風頭，氣到吐血，「既生瑜，何生亮」。", "do": "你的對手是昨天的自己，不是隔壁那個人；把比較的力氣拿去做作品。"}, "壬": {"wx": "水", "who": "司馬懿", "like": "你沉得住氣、看得遠，最後贏的常常是你。", "trap": "忍太久被當成沒企圖心：裝病、受辱都吞下來，孔明送女裝都穿，差點一輩子被看低。", "do": "忍是策略不是個性；心裡要有一張時間表，時候到了就出手。"}, "癸": {"wx": "水", "who": "郭嘉", "like": "你反應快、點子多，最會看穿人心，老闆最愛找你商量。", "trap": "只顧燒腦不顧身體：曹操最倚重的謀士，三十八歲就病死，赤壁一敗曹操還哭「若奉孝在」。", "do": "腦袋是你的本錢，身體是你的本金；本金沒了，利息再高也沒用。"}};
+document.getElementById('go').onclick=function(){
+  const v=document.getElementById('d').value; if(!v) return;
+  let [y,m,d]=v.split('-').map(Number);
+  let s=Solar.fromYmd(y,m,d); if(document.getElementById('late').checked) s=s.next(1);
+  const g=s.getLunar().getEightChar().getDayGan(); const c=C[g]; if(!c) return;
+  document.getElementById('stem').textContent='你的日主：'+g+c.wx;
+  document.getElementById('who').textContent=c.who;
+  for(const k of ['like','trap','do']) document.getElementById(k).textContent=c[k];
+  const o=document.getElementById('out'); o.style.display='block'; o.scrollIntoView({behavior:'smooth'});
+};
+</script></body></html>
