@@ -36,7 +36,7 @@ button,.btn{display:block;width:100%;margin-top:18px;padding:14px;font-size:18px
 <div class="row"><b>你像他的地方</b><span id="like"></span></div>
 <div class="row"><b>他在職場最常踩的坑</b><span id="trap"></span></div>
 <div class="row"><b>所以你該怎麼做</b><span id="do"></span></div>
-<div class="hook"><b>這只是你的日主。</b><br>2027 年你的工作運、財運、要提防哪一種同事？逐月完整解讀＋12 張每月手機桌布，<b style="display:inline">前 1000 名免費試用</b>。先追蹤恁老師 IG，再私訊你的生日（國曆）和性別，例如「1990/5/17 女」，就會收到你專屬的連結。
+<div class="hook"><b>這只是你的日主。</b><br>2027 年你的工作運、財運、要提防哪一種同事？逐月完整解讀＋12 張每月手機桌布，<b style="display:inline">前 1000 名免費試用</b>。追蹤恁老師 IG，私訊你的生日和性別（例如「1990/5/17 女」；已經傳過的回任何一個字就好），馬上收到你的專屬解鎖連結。
 <a class="btn" id="buy" href="https://ig.me/m/nlaoshi.sanguo" target="_blank" rel="noopener">私訊恁老師：我要免費試用 2027 完整版</a></div>
 <section id="full"></section>
 <p class="note">生日只在你的手機上計算，不會傳到任何地方。標《演義》的是小說情節，不是正史。命理僅供娛樂參考。</p>
@@ -64,6 +64,7 @@ document.getElementById('go').onclick=function(){
 let UNLOCK='';
 (async function(){
   const q=new URLSearchParams(location.search), d=q.get('d'), sx=q.get('s'), L=q.get('l')||'0', k=q.get('k');
+  if(d&&sx&&!k){document.getElementById('d').value=d;const r=document.querySelector('input[name=sex][value='+sx+']');if(r)r.checked=true;document.getElementById('late').checked=(L==='1');document.getElementById('go').click();return;}
   if(!(d&&sx&&k&&window.FULL_ENC&&window.crypto&&crypto.subtle)) return;
   const ub=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((t.length+3)%4)),ch=>ch.charCodeAt(0));
   try{
