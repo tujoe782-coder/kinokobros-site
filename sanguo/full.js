@@ -65,13 +65,25 @@ const MTXT={
  career:{change:"這個月工作環境會動：可能部門調整、換主管，或你自己想走。先別急著反應，把作品集和人脈名單整理好，變動來的時候你就是準備好的那個。",promo:"這個月有人在看你：升遷、被交付重要案子的機會比較多。主動接一件別人不敢接的事，做完記得讓主管知道。",express:"這個月適合表現：提案、簡報、做出看得見的成果。你的想法這個月講出來特別有說服力，把功勞講清楚。",calm:"工作平穩：沒有大起大落，最適合把基本功做紮實，把上個月沒收尾的事收乾淨。"},
  money:{wealth:"這個月有進帳的機會：加薪、獎金、接案都可以談。開口要帶數字，別只說『我很努力』。",spend:"這個月花費多：聚會、人情、衝動購物都會冒出來。先把要存的錢轉走，剩下的再花。",calm:"財務平穩：照預算走，適合檢查一下訂閱和固定支出有沒有該砍的。"},
  people:{noble:"這個月有貴人：有人願意拉你一把，可能是前輩、別部門主管或客戶。主動約人吃個飯，別等人來找你。",rival:"這個月有人跟你搶：同一塊功勞、同一個位子。事情做完當天留紀錄，別在背後抱怨。",calm:"人際平穩：維持就好，少在群組裡發表意見，多私下關心一兩個人。"}};
+const DAYUNTXT={ // 自訂：2027 所在十年大運天干十神 → 這十年的大方向
+ "比肩":"你這十年的主題是「自己當家」：靠自己的本事站穩，同儕是對手也是戰友。適合累積專業、建立自己的名號。",
+ "劫財":"你這十年的主題是「資源重分配」：合作、合夥、團隊變動多，錢和人都要管好。適合學會談條件、分清楚界線。",
+ "食神":"你這十年的主題是「做出代表作」：創作、表達、手藝都在發光期。適合把專長做成作品或個人品牌。",
+ "傷官":"你這十年的主題是「打破舊框架」：你會越來越不想照別人的規則走。適合轉型、創業或做改革型的角色，但要學會說話的分寸。",
+ "偏財":"你這十年的主題是「向外找機會」：業務、跨界、副業、投資人脈都活躍。適合擴大圈子，但要守住現金流。",
+ "正財":"你這十年的主題是「穩定累積」：薪水、資產、家庭責任都在變重。適合把收入結構做穩，一步一步往上爬。",
+ "七殺":"你這十年的主題是「扛大任」：壓力大、挑戰多，但也是最容易被提拔成主管的十年。學會帶人、學會扛事。",
+ "正官":"你這十年的主題是「名分與位置」：頭銜、職級、制度內的成就最容易拿到。適合走正規路線往上爬。",
+ "偏印":"你這十年的主題是「重新學習」：會想轉行、進修、換一種活法。適合投資自己的腦袋，冷門專長會變成你的優勢。",
+ "正印":"你這十年的主題是「被栽培」：貴人、導師、證照、學歷都對你有幫助。適合找一棵大樹，把基礎打厚。"};
 const NAME={career:"工作運",money:"財運",people:"人際"};
 const star=s=>"★".repeat(s)+"☆".repeat(5-s);
-window.SANGUO_FULL=function(y,m,d,late){
+window.SANGUO_FULL=function(y,m,d,late,sex){
  let s=Solar.fromYmdHms(y,m,d,12,0,0); if(late) s=s.next(1);
  const ec=s.getLunar().getEightChar(); const c={dg:ec.getDayGan(),mz:ec.getMonth()[1]};
+ let dayun=null; try{const dy=ec.getYun(sex==='female'?0:1).getDaYun(12);const hit=dy.find(x=>x.getStartYear()<=2027&&2027<=x.getEndYear()&&x.getGanZhi());if(hit)dayun={gz:hit.getGanZhi(),from:hit.getStartYear(),to:hit.getEndYear(),god:tg(c.dg,hit.getGanZhi()[0])};}catch(e){}
  const ygz="丁未"; // 2027 流年（(2027-4)%10=丁,(2027-4)%12=未）
- const out={year:{},months:[],colleague:COLLEAGUE[tg(c.dg,ygz[0])],ygod:tg(c.dg,ygz[0])};
+ const out={dayun:dayun,sex:sex,year:{},months:[],colleague:COLLEAGUE[tg(c.dg,ygz[0])],ygod:tg(c.dg,ygz[0])};
  for(const t of ["career","money","people"]) out.year[t]=analyze(t,c,ygz);
  for(let mm=1;mm<=12;mm++){const gz=Solar.fromYmd(2027,mm,15).getLunar().getMonthInGanZhiExact();
   const r={m:mm,gz};for(const t of ["career","money","people"]) r[t]=analyze(t,c,gz); out.months.push(r);}
@@ -80,6 +92,7 @@ window.SANGUO_RENDER=function(o,card){
  const T=["career","money","people"],sum=r=>r.career.s+r.money.s+r.people.s;
  let h='<h2>2027 丁未年：你的完整運勢解讀</h2>';
  if(card) h+=`<div class="row"><b>你是${card.who}</b>${card.like}<br>${card.who}最常踩的坑：${card.trap}<br>所以 2027 你要記住一句話：<b style="display:inline;color:inherit">${card.do}</b></div>`;
+ if(o.dayun&&DAYUNTXT[o.dayun.god]) h+=`<h3>你現在走的十年大運（${o.dayun.from}–${o.dayun.to}·${o.dayun.gz}）</h3><div class="row">${DAYUNTXT[o.dayun.god]}2027 是這十年裡的一年，下面每一段都要放在這個大方向裡看。</div>`;
  h+=`<h3>一、2027 年度總論</h3><div class="row">${YEARTXT[o.ygod]}</div>`;
  for(const t of T){const a=o.year[t];h+=`<div class="row"><b>${NAME[t]} ${star(a.s)}</b>${MTXT[t][a.tag]}</div>`;}
  const avg=(a,b)=>(o.months.slice(a,b).reduce((x,r)=>x+sum(r),0)/6).toFixed(1);
