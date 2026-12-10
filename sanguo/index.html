@@ -25,6 +25,8 @@ button,.btn{display:block;width:100%;margin-top:18px;padding:14px;font-size:18px
 <div class="brand">恁老師｜三國職場生存課</div>
 <h1>你的八字，<br>像三國裡的誰？</h1>
 <p class="lead">輸入生日，看你的「日主」對到哪一個三國人物，還有他在職場最常踩的那個坑。</p>
+<div class="row" id="unlocked" style="display:none"><b>✅ 你的 2027 完整版已解鎖</b>填你的生日和性別，按「看我像誰」，下面就會出現逐月完整解讀＋12 張每月手機桌布。</div>
+<div class="row" id="badlink" style="display:none">這個解鎖連結打不開，請直接點恁老師私訊給你的原連結。</div>
 <label>你的性別</label>
 <div class="sex"><label class="chk"><input type="radio" name="sex" value="male" checked> 男</label><label class="chk"><input type="radio" name="sex" value="female"> 女</label></div>
 <label for="d">你的生日（國曆）</label>
@@ -36,8 +38,8 @@ button,.btn{display:block;width:100%;margin-top:18px;padding:14px;font-size:18px
 <div class="row"><b>你像他的地方</b><span id="like"></span></div>
 <div class="row"><b>他在職場最常踩的坑</b><span id="trap"></span></div>
 <div class="row"><b>所以你該怎麼做</b><span id="do"></span></div>
-<div class="hook"><b>這只是你的日主。</b><br>2027 年你的工作運、財運、要提防哪一種同事？逐月完整解讀＋12 張每月手機桌布，<b style="display:inline">前 1000 名免費試用</b>。追蹤恁老師 IG，私訊你的生日和性別（例如「1990/5/17 女」；已經傳過的回任何一個字就好），馬上收到你的專屬解鎖連結。
-<a class="btn" id="buy" href="https://ig.me/m/nlaoshi.sanguo" target="_blank" rel="noopener">私訊恁老師：我要免費試用 2027 完整版</a></div>
+<div class="hook"><b>這只是你的日主。</b><br>2027 年你的工作運、財運、要提防哪一種同事？逐月完整解讀＋12 張每月手機桌布，<b style="display:inline">前 1000 名免費試用</b>。追蹤恁老師 IG，在任何一篇貼文留言「三國」，馬上私訊你專屬解鎖連結。
+<a class="btn" id="buy" href="https://www.instagram.com/nlaoshi.sanguo/" target="_blank" rel="noopener">去恁老師 IG：追蹤＋留言「三國」</a></div>
 <section id="full"></section>
 <p class="note">生日只在你的手機上計算，不會傳到任何地方。標《演義》的是小說情節，不是正史。命理僅供娛樂參考。</p>
 </section>
@@ -58,12 +60,25 @@ document.getElementById('go').onclick=function(){
   for(const k of ['like','trap','do']) document.getElementById(k).textContent=c[k];
   const o=document.getElementById('out'); o.style.display='block'; o.scrollIntoView({behavior:'smooth'});
   const sex=document.querySelector('input[name=sex]:checked').value, L=document.getElementById('late').checked?'1':'0';
-  if(window.SANGUO_FULL && UNLOCK===v+'|'+sex+'|'+L){const f=document.getElementById('full');const fo=SANGUO_FULL(y,m,d,L==='1',sex);f.innerHTML=SANGUO_RENDER(fo,c);f.style.display='block';document.getElementById('buy').parentNode.style.display='none';const wp=document.createElement('section');wp.id='wp';wp.innerHTML='<h3>你的 2027 每月桌布</h3>';f.appendChild(wp);SANGUO_WALLPAPERS(fo,c,wp);}else if(UNLOCK){document.getElementById('full').style.display='none';}
+  if(window.SANGUO_FULL && (UNLOCK==='*'||UNLOCK===v+'|'+sex+'|'+L)){const f=document.getElementById('full');const fo=SANGUO_FULL(y,m,d,L==='1',sex);f.innerHTML=SANGUO_RENDER(fo,c);f.style.display='block';document.getElementById('buy').parentNode.style.display='none';const wp=document.createElement('section');wp.id='wp';wp.innerHTML='<h3>你的 2027 每月桌布</h3>';f.appendChild(wp);SANGUO_WALLPAPERS(fo,c,wp);}else if(UNLOCK){document.getElementById('full').style.display='none';}
 };
 // s645 S645Q12甲：付費版加密。買家拿到的連結帶 d／s／l／k，k 只配合那組生日性別能解開
 let UNLOCK='';
 (async function(){
   const q=new URLSearchParams(location.search), d=q.get('d'), sx=q.get('s'), L=q.get('l')||'0', k=q.get('k');
+  const u=q.get('u');
+  if(u&&k&&window.FULL_ENC&&window.crypto&&crypto.subtle){ // 22438：留言＋追蹤直接給連結（碼綁 IG 帳號，任何生日都能看完整版）
+    const ub=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((t.length+3)%4)),ch=>ch.charCodeAt(0));
+    try{
+      const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('nl2027u|'+u.toLowerCase())));
+      const x=ub(k); if(x.length!==32) throw 0; const raw=x.map((b,i)=>b^h[i]);
+      const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+      const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(FULL_ENC.iv)},key,ub(FULL_ENC.ct));
+      (new Function(new TextDecoder().decode(pt)))(); UNLOCK='*';
+      const b=document.getElementById('unlocked'); if(b) b.style.display='block';
+    }catch(e){const b=document.getElementById('badlink'); if(b) b.style.display='block';}
+    return;
+  }
   if(d&&sx&&!k){document.getElementById('d').value=d;const r=document.querySelector('input[name=sex][value='+sx+']');if(r)r.checked=true;document.getElementById('late').checked=(L==='1');document.getElementById('go').click();return;}
   if(!(d&&sx&&k&&window.FULL_ENC&&window.crypto&&crypto.subtle)) return;
   const ub=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((t.length+3)%4)),ch=>ch.charCodeAt(0));
