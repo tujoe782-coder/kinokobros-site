@@ -38,6 +38,7 @@ button,.btn{display:block;width:100%;margin-top:18px;padding:14px;font-size:18px
 <div class="row"><b>你像他的地方</b><span id="like"></span></div>
 <div class="row"><b>他在職場最常踩的坑</b><span id="trap"></span></div>
 <div class="row"><b>所以你該怎麼做</b><span id="do"></span></div>
+<div class="row" id="sharebox"><b>你的角色卡（分享到限動）</b><img id="shareimg" alt="你的三國角色卡" style="width:100%;max-width:360px;display:block;margin:8px auto;border-radius:12px"><button id="sharebtn" type="button">分享／存到相簿</button><span style="display:block;font-size:13px;opacity:.8;margin-top:6px">按不動的話：長按圖片 →「加入照片」，再去 IG 限動貼上，記得標 @nlaoshi.sanguo</span></div>
 <div class="hook"><b>這只是你的日主。</b><br>2027 年你的工作運、財運、要提防哪一種同事？逐月完整解讀＋12 張每月手機桌布，<b style="display:inline">前 1000 名免費試用</b>。追蹤恁老師 IG，在任何一篇貼文留言「三國」，馬上私訊你專屬解鎖連結。
 <a class="btn" id="buy" href="https://www.instagram.com/nlaoshi.sanguo/" target="_blank" rel="noopener">去恁老師 IG：追蹤＋留言「三國」</a></div>
 <section id="full"></section>
@@ -59,9 +60,16 @@ document.getElementById('go').onclick=function(){
   document.getElementById('stem').textContent='你的日主：'+g+c.wx;
   document.getElementById('who').textContent=c.who;
   for(const k of ['like','trap','do']) document.getElementById(k).textContent=c[k];
+  const ck=(g+(sx0==='female'?'|女':'|男'+(SANGUO_STRENGTH(ec).strong?'強':'弱'))).replace('|','-'); const si=document.getElementById('shareimg'); si.src='share/'+encodeURIComponent(ck)+'.jpg'; si.dataset.name=c.who;  // s647：Neo 30 張分享卡（Sunny 63503 OK）
   const o=document.getElementById('out'); o.style.display='block'; o.scrollIntoView({behavior:'smooth'});
   const sex=document.querySelector('input[name=sex]:checked').value, L=document.getElementById('late').checked?'1':'0';
   if(NLU){nlFetch(v,sex,L,c);}else if(window.SANGUO_FULL && UNLOCK===v+'|'+sex+'|'+L){const f=document.getElementById('full');const fo=SANGUO_FULL(y,m,d,L==='1',sex);f.innerHTML=SANGUO_RENDER(fo,c);f.style.display='block';document.getElementById('buy').parentNode.style.display='none';const wp=document.createElement('section');wp.id='wp';wp.innerHTML='<h3>你的 2027 每月桌布</h3>';f.appendChild(wp);SANGUO_WALLPAPERS(fo,c,wp);}else if(UNLOCK){document.getElementById('full').style.display='none';}
+};
+document.getElementById('sharebtn').onclick=async function(){  // s647：手機原生分享（可直接選 IG 限動）·不支援就開圖讓他長按
+  const si=document.getElementById('shareimg');
+  try{const blob=await (await fetch(si.src)).blob();const f=new File([blob],'nlaoshi-'+(si.dataset.name||'card')+'.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'我是'+si.dataset.name+'型｜@nlaoshi.sanguo 留言「三國」測你的'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  window.open(si.src,'_blank');
 };
 // s645 S645Q12甲：付費版加密。買家拿到的連結帶 d／s／l／k，k 只配合那組生日性別能解開
 let UNLOCK='', NLU=null;
