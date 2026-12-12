@@ -170,7 +170,7 @@ async function nlFetch(v,sex,L,c){
   try{
     const r=await fetch(NL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:NLU.u,k:NLU.k,d:v,s:sex,l:L,lang:'ja',card:{who:c.who,like:c.like,trap:c.trap,do:c.do}})});
     const j=await r.json();
-    if(!r.ok){f.innerHTML='<div class="row">'+(j.err==='bound'?'このURLは、最初に入力した生年月日ですでに開かれています。最初に入力した生年月日と性別を入れ直してください。':j.err==='badlink'?'このURLは開けませんでした。歴史に学ぶ商売道からのコメント返信にある元のURLから開き直してください。':'ただいま接続できません。少し時間をおいてもう一度お試しください。')+'</div>';return;}
+    if(!r.ok){f.innerHTML='<div class="row">'+(j.err==='full'?'申し訳ありません。先着1000名さまの無料枠は終了しました。上の無料診断はそのままご覧いただけます。新しい枠はチャンネルでお知らせします。':j.err==='bound'?'このURLは、最初に入力した生年月日ですでに開かれています。最初に入力した生年月日と性別を入れ直してください。':j.err==='badlink'?'このURLは開けませんでした。歴史に学ぶ商売道からのコメント返信にある元のURLから開き直してください。':'ただいま接続できません。少し時間をおいてもう一度お試しください。')+'</div>';return;}
     f.innerHTML=j.html; document.getElementById('buy').parentNode.style.display='none';
     const wp=document.createElement('section');wp.id='wp';wp.innerHTML='<h3>あなたの2027年・毎月の待ち受け画像</h3>';f.appendChild(wp);
     SANGUO_WALLPAPERS(j.fo,{who:c.who,zh:c.zh,like:c.like,trap:c.trap,do:c.do},wp);showOptin();

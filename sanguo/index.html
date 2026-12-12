@@ -105,7 +105,7 @@ async function nlFetch(v,sex,L,c){
   try{
     const r=await fetch(NL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:NLU.u,k:NLU.k,d:v,s:sex,l:L,card:{who:c.who,like:c.like,trap:c.trap,do:c.do}})});
     const j=await r.json();
-    if(!r.ok){f.innerHTML='<div class="row">'+(j.err==='bound'?'這條連結已經用第一次填的生日解鎖過了，只能看那一份。請填回你第一次填的生日和性別。':j.err==='badlink'?'這個解鎖連結打不開，請直接點恁老師私訊給你的原連結。':'現在連不上，請稍後再試一次。')+'</div>';return;}
+    if(!r.ok){f.innerHTML='<div class="row">'+(j.err==='full'?'不好意思，前 1000 名免費名額已經送完了。上面的免費結果照樣可以看；之後有新名額會在 IG 公布。':j.err==='bound'?'這條連結已經用第一次填的生日解鎖過了，只能看那一份。請填回你第一次填的生日和性別。':j.err==='badlink'?'這個解鎖連結打不開，請直接點恁老師私訊給你的原連結。':'現在連不上，請稍後再試一次。')+'</div>';return;}
     const [y,m,d]=v.split('-').map(Number);
     f.innerHTML=j.html; document.getElementById('buy').parentNode.style.display='none';
     const wp=document.createElement('section');wp.id='wp';wp.innerHTML='<h3>你的 2027 每月桌布</h3>';f.appendChild(wp);SANGUO_WALLPAPERS(j.fo,c,wp);showOptin();
