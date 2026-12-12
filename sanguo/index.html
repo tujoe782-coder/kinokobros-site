@@ -10,7 +10,7 @@ main{max-width:520px;margin:0 auto;padding:28px 20px 60px}
 h1{font-size:28px;line-height:1.35;margin:6px 0 8px}
 p.lead{margin:0 0 22px;color:#4a4540}
 label{display:block;font-weight:600;margin:14px 0 6px}
-input[type=date]{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input[type=date],input[type=email]{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;margin-top:10px}
 button,.btn{display:block;width:100%;margin-top:18px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:12px;background:var(--red);color:#fff;text-align:center;text-decoration:none;cursor:pointer}
 #out{display:none;margin-top:28px;border-top:2px solid var(--ink);padding-top:20px}
@@ -21,6 +21,7 @@ button,.btn{display:block;width:100%;margin-top:18px;padding:14px;font-size:18px
 .sex{display:flex;gap:24px}.sex .chk{margin-top:0}
 .note{font-size:13px;color:#7a736a;margin-top:26px}
 #full{display:none;margin-top:26px}#full h2{font-size:22px}#full h3{font-size:18px;margin-top:22px}.mt{width:100%;border-collapse:collapse;font-size:14px}.mt td,.mt th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}.mrow{margin:12px 0;padding:10px 12px;background:#fff;border-radius:10px;border:1px solid var(--line);font-size:15px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.optin h3{margin:0 0 6px;font-size:17px}.optin details{font-size:13px;color:#4a4540;margin-top:10px}.optin button[disabled]{opacity:.45;cursor:not-allowed}.optin .msg{font-size:15px;margin-top:10px}
 </style></head><body><main>
 <div class="brand">恁老師｜三國職場生存課</div>
 <h1>你的八字，<br>像三國裡的誰？</h1>
@@ -42,6 +43,7 @@ button,.btn{display:block;width:100%;margin-top:18px;padding:14px;font-size:18px
 <div class="hook"><b>這只是你的日主。</b><br>2027 年你的工作運、財運、要提防哪一種同事？逐月完整解讀＋12 張每月手機桌布，<b style="display:inline">前 1000 名免費試用</b>。追蹤恁老師 IG，在任何一篇貼文留言「三國」，馬上私訊你專屬解鎖連結。
 <a class="btn" id="buy" href="https://www.instagram.com/nlaoshi.sanguo/" target="_blank" rel="noopener">去恁老師 IG：追蹤＋留言「三國」</a></div>
 <section id="full"></section>
+<div id="optinHost"></div>
 <p class="note">生日只在你的手機上計算，不會傳到任何地方。標《演義》的是小說情節，不是正史。命理僅供娛樂參考。</p>
 </section>
 <p class="note">完整三國說書：YouTube「恁老師」</p>
@@ -51,6 +53,29 @@ button,.btn{display:block;width:100%;margin-top:18px;padding:14px;font-size:18px
 <script src="wallpaper.js"></script>
 <script>
 const C={"甲|男強": {"wx": "木", "who": "劉備", "like": "你靠的不是資源，是人家願意跟你——三顧茅廬那種肯把姿態放低的人。", "trap": "太講義氣，兄弟一出事就不看局勢：關羽被殺，他不聽勸硬打東吳，夷陵一把火燒光家底。", "do": "情義留給人，決策留給數字；氣頭上的決定，先睡一晚再簽。"}, "乙|男強": {"wx": "木", "who": "孫權", "like": "你很會守、很會用人，接下爸爸跟哥哥留下的攤子還能越做越大。", "trap": "太想保住現有的，關鍵時刻反覆：赤壁前群臣喊降，他猶豫到要拔刀砍桌角才下決心。", "do": "大事先定底線，底線一定就別再回頭開會。"}, "丙|男強": {"wx": "火", "who": "關羽", "like": "你能力強、氣場大，一個人就能扛下整條戰線。", "trap": "傲：瞧不起東吳、跟同事處不好，大意失荊州，最後敗走麥城。", "do": "本事讓你上位，人緣讓你留下來；對看不起的人，客氣一點不會少塊肉。"}, "丁|男強": {"wx": "火", "who": "諸葛亮", "like": "你是那個把細節想到最後一步、大家都靠你的人。", "trap": "事必躬親，什麼都自己扛：罰二十棍以上的公文都親自看，最後累死在五丈原。", "do": "把工作交出去，才是真本事；先挑一件你一直不放手的事，這週交給別人。"}, "戊|男強": {"wx": "土", "who": "曹操", "like": "你務實、敢拍板，人才只要有用你都敢收。", "trap": "疑心太重、話說太滿：赤壁自信滿滿，連環船一把火燒了大半；夢中殺人那種多疑，身邊人只敢報喜。", "do": "讓身邊有一個敢跟你說「不」的人，而且他說完你不記仇。"}, "己|男強": {"wx": "土", "who": "魯肅", "like": "你是公司裡最會協調、最願意吃虧把事情談成的人。", "trap": "好人當太久被當工具：借荊州給劉備，一次次去討、一次次被打太極，回來還被說太軟。", "do": "善意要配合約；答應幫忙之前，先把「什麼時候還、怎麼還」講清楚。"}, "庚|男強": {"wx": "金", "who": "呂布", "like": "你戰力頂、反應快，最難的局一上場就能扭轉。", "trap": "只看眼前哪邊划算：白門樓求投曹操，劉備一提舊主，最後機會就沒了。", "do": "本事再大也要讓人敢長期押你；答應前想清楚，答應後別換隊。"}, "辛|男強": {"wx": "金", "who": "周瑜", "like": "你聰明、有品味、什麼都想做到最好。", "trap": "太在意被比下去：《演義》裡被孔明一次次搶風頭，氣到吐血，「既生瑜，何生亮」。", "do": "你的對手是昨天的自己，不是隔壁那個人；把比較的力氣拿去做作品。"}, "壬|男強": {"wx": "水", "who": "司馬懿", "like": "你沉得住氣、看得遠，最後贏的常常是你。", "trap": "忍太久被當成沒企圖心：裝病、受辱都吞下來，孔明送女裝來羞辱，他照樣收下，差點一輩子被看低。", "do": "忍是策略不是個性；心裡要有一張時間表，時候到了就出手。"}, "癸|男強": {"wx": "水", "who": "郭嘉", "like": "你反應快、點子多，最會看穿人心，老闆最愛找你商量。", "trap": "只顧燒腦不顧身體：曹操最倚重的謀士，三十八歲就病死，赤壁一敗曹操還哭「若奉孝在」。", "do": "腦袋是你的本錢，身體是你的本金；本金沒了，利息再高也沒用。"}, "甲|男弱": {"wx": "木", "who": "徐庶", "like": "你不是沒主見，是太重感情，別人的一句需要就能讓你改路。", "trap": "一被親情拉住就放下自己：程昱偽造母書，他離開劉備奔許昌。", "do": "幫人可以，別替人決定你的人生；先查清楚，再答應轉身。"}, "乙|男弱": {"wx": "木", "who": "陸遜", "like": "你不搶著證明，越被看輕越能沉住氣把局看完整。", "trap": "太能忍，常讓同事以為你沒方案：夷陵眾將催戰，他等到蜀營疲了才放火。", "do": "沉住氣可以，但別只沉默；先說判斷、期限和出手條件。"}, "丙|男弱": {"wx": "火", "who": "張飛", "like": "你直、你快、你護自己人，事情一急反而最敢衝。", "trap": "火一上來就把壓力往下丟：平日常鞭打部下，范彊、張達趁出兵前下手。", "do": "先處理事，再處理氣；要催進度，就補人、補時間，別補脾氣。"}, "丁|男弱": {"wx": "火", "who": "龐統", "like": "你不是沒料，只是小舞台常裝不下你的腦袋。", "trap": "覺得工作太小就懶得做：任耒陽令時不理政務，被免官後才讓人看見本事。", "do": "先把小題做漂亮，再開口要大題；能力要被看見，也得先有交件。"}, "戊|男弱": {"wx": "土", "who": "袁紹", "like": "你手上資源多，也真的聽得見各路高手的意見。", "trap": "意見一多就難拍板：官渡前不採沮授持久戰，糧倉烏巢一燒，全盤跟著亂。", "do": "別等所有人都同意；先定三個判準，到點就選、選了就扛。"}, "己|男弱": {"wx": "土", "who": "劉禪", "like": "你不必樣樣都強，知道把位置留給專業的人，也是本事。", "trap": "太信熟人就關掉警報：姜維上表防魏，黃皓問巫鬼後把消息壓下。", "do": "授權不是放空；每個月自己看一次壞消息，別只聽最順耳的人。"}, "庚|男弱": {"wx": "金", "who": "趙雲", "like": "你可靠、穩、交給你的事一定做到，長坂坡單騎救主那種人。", "trap": "太低調，功勞都被別人記走：一輩子功高，封號卻一直排在別人後面。", "do": "做到的事要說出來；每個月跟老闆報一次你搞定了什麼，用數字講。"}, "辛|男弱": {"wx": "金", "who": "馬謖", "like": "你學得快、講得漂亮，遇到難題總能先說出一套道理。", "trap": "把懂道理當成做得到：守街亭卻捨水上山，不聽王平，部隊一斷水就散。", "do": "重要任務先小規模試一次；現場數字不對，就別跟簡報談戀愛。"}, "壬|男弱": {"wx": "水", "who": "賈詡", "like": "你很會看風向，也懂得替自己和團隊留下活路。", "trap": "後路留太多，立場就變得難讀：曹操問立嗣，他沉默到被追問才表態。", "do": "保留可以，但要給截止點；到了關鍵會議，清楚說你支持哪一案。"}, "癸|男弱": {"wx": "水", "who": "楊修", "like": "你腦筋快，別人還在讀題，你已經把答案說完。", "trap": "太早說破，讓老闆覺得被搶話：雞肋軍令一出，他先叫大家收行李。", "do": "看懂先別搶答；多問一句要不要建議，聰明才會變成助力。"}, "甲|女": {"wx": "木", "who": "步練師", "like": "你不搶位子也有人服你，因為你真心讓別人一起被看見。", "trap": "總替別人抬轎，自己的名分反而被拖：她屢薦身邊人，后位十多年未定。", "do": "成全別人很好，也要替自己提一次需求；功勞別只靠大家記得。"}, "乙|女": {"wx": "木", "who": "大喬", "like": "你柔和但不軟，場面越亂，越能把自己站穩。", "trap": "太習慣配合，容易只剩別人的註腳：皖城破後嫁孫策，史書只記一行。", "do": "別只把場面撐住；會議結束前，說清楚你的選擇和名字。"}, "丙|女": {"wx": "火", "who": "孫尚香", "like": "你敢愛敢做，別人還在觀望，你已經把第一步走完。", "trap": "氣勢太強，合作方先防你：劉備進內房，見百餘侍婢持刀，心裡常發怵。", "do": "刀不用收，先把刀口朝向問題；開場多說一句我們同隊。"}, "丁|女": {"wx": "火", "who": "黃月英", "like": "你不站中間，卻常把最難的事在幕後做完。", "trap": "才華容易被算到別人名下：三顧茅廬寫滿孔明，她連場面都沒分到。", "do": "別等別人替你署名；交件時，把方法和成果一起留在紀錄裡。"}, "戊|女": {"wx": "土", "who": "祝融夫人", "like": "你豪爽、能扛事，團隊一亂，第一個站上前線的人就是你。", "trap": "什麼都親自上，容易中了別人的節奏：擒張嶷、馬忠後，她追敵也落入陷阱。", "do": "能打不等於每場都要打；先問這一仗，只有你能上嗎？"}, "己|女": {"wx": "土", "who": "糜夫人", "like": "你總先顧全隊，最亂的時候還會把重要的事護到底。", "trap": "太會犧牲自己，反而不肯求救：長坂坡把阿斗交給趙雲，自己投井。", "do": "別把消失當成負責；出事先喊人、交接，再決定你要扛多少。"}, "庚|女": {"wx": "金", "who": "王異", "like": "你外表安靜，底線一來，比誰都硬，也很會替夥伴穩住陣腳。", "trap": "再痛也往肚裡吞：馬超挾兒子為質，她仍助趙昂守冀城，代價自己扛。", "do": "別只證明你扛得住；先把代價說出來，讓隊友一起選、一起扛。"}, "辛|女": {"wx": "金", "who": "小喬", "like": "你有品味，也懂場合，站出來時自然會把整個畫面拉齊。", "trap": "太常被當門面或籌碼：赤壁前孔明拿銅雀臺鎖二喬，故意激怒周瑜。", "do": "別讓別人替你定義價值；除了好看，要主動說你解了哪個問題。"}, "壬|女": {"wx": "水", "who": "貂蟬", "like": "你看得懂人心，也知道一句話該在什麼時候說。", "trap": "太會顧全大局，連別人的戰場也接：王允讓她周旋董卓、呂布行連環計。", "do": "先問這是不是你的仗；若風險全在你身上，就先談資源和退路。"}, "癸|女": {"wx": "水", "who": "蔡文姬", "like": "你有才情也有記性，別人丟掉的細節，你總能完整接回來。", "trap": "太能記，也容易一直背著舊事：人在胡地時，她把離別寫成十八拍。", "do": "記得不是要困住自己；把經驗寫成方法，交出去後就讓它過去。"}};  // s645：Neo 30 張（男 日主×身強弱 20·女 依日主 10·BAZI-20.md／cards.json）
+// s653：選填 email（Sunny 22468）。同一個元件，免費結果與完整版成功後各呼叫一次；已掛過就不重掛
+function showOptin(){
+  const host=document.getElementById('optinHost'); if(!host||host.firstChild) return;
+  host.innerHTML='<form class="hook optin" id="optin" novalidate><h3>想在每月 1 號收到當月的三國桌布？</h3>'
+   +'<label for="oe" style="margin-top:6px">你的 email（選填）</label><input id="oe" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">'
+   +'<div class="hp" aria-hidden="true"><label>網站<input id="ow" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>'
+   +'<label class="chk"><input id="oa" type="checkbox"> 我同意下方個資告知</label>'
+   +'<button id="ob" type="submit" disabled>留下 email</button><div class="msg" id="om" aria-live="polite"></div>'
+   +'<details><summary>個資告知（依個人資料保護法第 8 條）</summary>'
+   +'<p>蒐集者：恁老師（三國職場生存課）。<br>目的：寄送每月桌布與恁老師內容通知。<br>類別：你的 email（若從 IG 解鎖連結進來，另含你的 IG 帳號）。<br>期間：到你要求刪除為止。<br>地區：台灣及我們使用的雲端主機。<br>對象：僅恁老師，不提供第三方。<br>方式：電子郵件。<br>你的權利：可隨時要求查詢、更正、停止寄送、刪除（在 IG 私訊恁老師即可）。<br>不填不影響你看任何結果。</p></details></form>';
+  const f=document.getElementById('optin'), e=document.getElementById('oe'), a=document.getElementById('oa'), b=document.getElementById('ob'), m=document.getElementById('om');
+  const sync=()=>{b.disabled=!a.checked;}; a.onchange=sync; sync();
+  f.onsubmit=async function(ev){
+    ev.preventDefault(); if(!a.checked) return;
+    const v=e.value.trim(); if(!e.checkValidity()||!v){m.textContent='請填正確的 email。';return;}
+    b.disabled=true;
+    try{
+      const r=await fetch(NL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'email',e:v,agree:true,website:document.getElementById('ow').value,u:NLU?NLU.u:'',k:NLU?NLU.k:''})});
+      if(!r.ok) throw 0;
+      f.innerHTML='<div class="msg">收到了，每月 1 號見</div>';
+    }catch(x){m.textContent='現在連不上，請稍後再試';sync();}
+  };
+}
 document.getElementById('go').onclick=function(){
   const v=document.getElementById('d').value; if(!v) return;
   let [y,m,d]=v.split('-').map(Number);
@@ -64,6 +89,7 @@ document.getElementById('go').onclick=function(){
   const o=document.getElementById('out'); o.style.display='block'; o.scrollIntoView({behavior:'smooth'});
   const sex=document.querySelector('input[name=sex]:checked').value, L=document.getElementById('late').checked?'1':'0';
   if(NLU){nlFetch(v,sex,L,c);}else if(window.SANGUO_FULL && UNLOCK===v+'|'+sex+'|'+L){const f=document.getElementById('full');const fo=SANGUO_FULL(y,m,d,L==='1',sex);f.innerHTML=SANGUO_RENDER(fo,c);f.style.display='block';document.getElementById('buy').parentNode.style.display='none';const wp=document.createElement('section');wp.id='wp';wp.innerHTML='<h3>你的 2027 每月桌布</h3>';f.appendChild(wp);SANGUO_WALLPAPERS(fo,c,wp);}else if(UNLOCK){document.getElementById('full').style.display='none';}
+  showOptin();
 };
 document.getElementById('sharebtn').onclick=async function(){  // s647：手機原生分享（可直接選 IG 限動）·不支援就開圖讓他長按
   const si=document.getElementById('shareimg');
@@ -82,7 +108,7 @@ async function nlFetch(v,sex,L,c){
     if(!r.ok){f.innerHTML='<div class="row">'+(j.err==='bound'?'這條連結已經用第一次填的生日解鎖過了，只能看那一份。請填回你第一次填的生日和性別。':j.err==='badlink'?'這個解鎖連結打不開，請直接點恁老師私訊給你的原連結。':'現在連不上，請稍後再試一次。')+'</div>';return;}
     const [y,m,d]=v.split('-').map(Number);
     f.innerHTML=j.html; document.getElementById('buy').parentNode.style.display='none';
-    const wp=document.createElement('section');wp.id='wp';wp.innerHTML='<h3>你的 2027 每月桌布</h3>';f.appendChild(wp);SANGUO_WALLPAPERS(j.fo,c,wp);
+    const wp=document.createElement('section');wp.id='wp';wp.innerHTML='<h3>你的 2027 每月桌布</h3>';f.appendChild(wp);SANGUO_WALLPAPERS(j.fo,c,wp);showOptin();
   }catch(e){f.innerHTML='<div class="row">現在連不上，請稍後再試一次。</div>';}
 }
 (async function(){
