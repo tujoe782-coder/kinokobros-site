@@ -62,7 +62,7 @@ function showOptin(){
    +'<label class="chk"><input id="oa" type="checkbox"> 我同意下方個資告知</label>'
    +'<button id="ob" type="submit" disabled>留下 email</button><div class="msg" id="om" aria-live="polite"></div>'
    +'<details><summary>個資告知（依個人資料保護法第 8 條）</summary>'
-   +'<p>蒐集者：恁老師（三國職場生存課）。<br>目的：寄送每月桌布與恁老師內容通知。<br>類別：你的 email（若從 IG 解鎖連結進來，另含你的 IG 帳號）。<br>期間：到你要求刪除為止。<br>地區：台灣及我們使用的雲端主機。<br>對象：僅恁老師，不提供第三方。<br>方式：電子郵件。<br>你的權利：可隨時要求查詢、更正、停止寄送、刪除（在 IG 私訊恁老師即可）。<br>不填不影響你看任何結果。</p></details></form>';
+   +'<p>蒐集者：恁老師（三國職場生存課）。<br>目的：寄送每月桌布與恁老師內容通知。<br>類別：你的 email（若從 IG 解鎖連結進來，另含你的 IG 帳號）。<br>期間：到你要求刪除為止。<br>地區：台灣及我們使用的雲端主機。<br>對象：僅恁老師，不提供第三方。<br>方式：電子郵件。<br>另外，用 IG 解鎖連結看完整版時：你填的生日、性別（含是否晚上 11 點後出生）會和你的 IG 帳號綁在一起，存在同一台伺服器，目的是防止同一條連結換別人的生日重算；保存到你要求刪除為止。<br>你的權利：可隨時要求查詢、更正、停止寄送、刪除（在 IG 私訊恁老師即可）。<br>不填不影響你看任何結果。</p></details></form>';
   const f=document.getElementById('optin'), e=document.getElementById('oe'), a=document.getElementById('oa'), b=document.getElementById('ob'), m=document.getElementById('om');
   const sync=()=>{b.disabled=!a.checked;}; a.onchange=sync; sync();
   f.onsubmit=async function(ev){
