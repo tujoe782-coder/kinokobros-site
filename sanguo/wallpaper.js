@@ -1,5 +1,5 @@
 (function(){
-var W=1170,H=2532,FONT='-apple-system,"PingFang TC","Noto Sans TC",sans-serif';
+var W=1170,H=2532,FONT0,FONT=FONT0='-apple-system,"PingFang TC","Noto Sans TC",sans-serif';
 function tip(r,card){
  if(r.career.tag==='change')return '工作可能有變動，作品集先備好';
  if(r.money.tag==='wealth')return '適合談錢，開口要數字';
@@ -34,6 +34,7 @@ function short(r){
  return '穩穩做，把基本功做紮實';}
 function loadImg(src){return new Promise(function(ok){var im=new Image();im.onload=function(){ok(im);};im.onerror=function(){ok(null);};im.src=src;});}
 function draw(o,card,m,im){
+ var I=window.SANGUO_WP_I18N,FONT=(I&&I.font)||FONT0; // s653-ja：日文頁設 SANGUO_WP_I18N；沒設＝中文原樣
  var r=o.months[m-1],c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
  var hue=((m-1)*30+20)%360;
  if(im){var sc=Math.max(W/im.width,H/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);}
@@ -46,19 +47,20 @@ function draw(o,card,m,im){
  x.fillStyle=g;x.fillRect(0,0,W,H);
  // 一小行字（約 83%～87% 高）＝在人物下方、手電筒相機上方
  x.textAlign='center';x.textBaseline='alphabetic';x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18;
- x.fillStyle='#f6f1e7';x.font='600 58px '+FONT;x.fillText('2027 · '+m+' 月　'+short(r),W/2,H*0.845);
- x.fillStyle='rgba(246,241,231,.72)';x.font='500 34px '+FONT;x.fillText('恁老師｜我像'+card.who,W/2,H*0.872);
+ x.fillStyle='#f6f1e7';x.font='600 58px '+FONT;x.fillText(I?I.line1(m,r):'2027 · '+m+' 月　'+short(r),W/2,H*0.845);
+ x.fillStyle='rgba(246,241,231,.72)';x.font='500 34px '+FONT;x.fillText(I?I.line2(card):'恁老師｜我像'+card.who,W/2,H*0.872);
  x.shadowBlur=0;
  return c.toDataURL('image/png');}
 window.SANGUO_WALLPAPERS=function(o,card,el){
+ var I=window.SANGUO_WP_I18N;
  var wrapEl=document.createElement('div');wrapEl.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px';
  el.appendChild(wrapEl);
- var p=document.createElement('p');p.className='note';p.textContent='iPhone：長按圖片→加入照片→設為桌布';el.appendChild(p);
- return loadImg('wp/'+(IMG[card.who]||'x')+'.png').then(function(im){
+ var p=document.createElement('p');p.className='note';p.textContent=I?I.note:'iPhone：長按圖片→加入照片→設為桌布';el.appendChild(p);
+ return loadImg(((I&&I.base)||'wp/')+(IMG[(I&&I.imgKey)?I.imgKey(card):card.who]||'x')+'.png').then(function(im){
   el.dataset.base=im?'image':'placeholder';
   for(var m=1;m<=12;m++){var url=draw(o,card,m,im),mm=('0'+m).slice(-2);
    var d=document.createElement('div');d.style.textAlign='center';
-   var ig=document.createElement('img');ig.src=url;ig.alt='2027 '+m+' 月桌布';ig.style.cssText='width:100%;border-radius:10px;border:1px solid #ddd';
-   var a=document.createElement('a');a.href=url;a.download='nlaoshi-2027-'+mm+'.png';a.textContent='下載 '+m+' 月';a.style.cssText='display:block;font-size:13px;margin-top:4px;color:#b3261e';
+   var ig=document.createElement('img');ig.src=url;ig.alt=I?I.alt(m):'2027 '+m+' 月桌布';ig.style.cssText='width:100%;border-radius:10px;border:1px solid #ddd';
+   var a=document.createElement('a');a.href=url;a.download='nlaoshi-2027-'+mm+'.png';a.textContent=I?I.dl(m):'下載 '+m+' 月';a.style.cssText='display:block;font-size:13px;margin-top:4px;color:#b3261e';
    d.appendChild(ig);d.appendChild(a);wrapEl.appendChild(d);}});};
 })();

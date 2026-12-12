@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>あなたの命式は三国志の誰？｜恁老師の三国志×仕事術</title>
+<meta name="description" content="生年月日を入れるだけ。四柱推命の「日主」から、あなたが三国志の誰に似ているか、その人物が職場でハマりがちな落とし穴までわかります。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="あなたの命式は三国志の誰？｜恁老師の三国志×仕事術">
+<meta property="og:description" content="生年月日だけで、あなたに似た三国志の人物と、職場でハマりがちな落とし穴がわかる無料診断。">
+<!-- TODO(s653-ja)：og:image は絶対URLが必要。公開URLが確定してから追加 -->
+<style>
+:root{--red:#b3261e;--ink:#1d1b19;--paper:#f6f1e7;--line:#d9cfbd}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}
+main{max-width:520px;margin:0 auto;padding:28px 20px 60px}
+.brand{font-size:14px;letter-spacing:.08em;color:var(--red);font-weight:700}
+h1{font-size:27px;line-height:1.4;margin:6px 0 8px}
+p.lead{margin:0 0 22px;color:#4a4540}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=date],input[type=email]{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;margin-top:10px}
+button,.btn{display:block;width:100%;margin-top:18px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:12px;background:var(--red);color:#fff;text-align:center;text-decoration:none;cursor:pointer}
+#out{display:none;margin-top:28px;border-top:2px solid var(--ink);padding-top:20px}
+.stem{font-size:15px;color:#6b645c}
+.who{font-size:34px;font-weight:800;margin:2px 0 14px}
+.row{margin:14px 0}.row b{display:block;color:var(--red);font-size:14px;letter-spacing:.05em}
+.hook{margin-top:26px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.sex{display:flex;gap:24px}.sex .chk{margin-top:0}
+.note{font-size:13px;color:#7a736a;margin-top:26px}
+.sub{font-size:13px;color:#7a736a;font-weight:400}
+#full{display:none;margin-top:26px}#full h2{font-size:22px}#full h3{font-size:18px;margin-top:22px}.mt{width:100%;border-collapse:collapse;font-size:14px}.mt td,.mt th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}.mrow{margin:12px 0;padding:10px 12px;background:#fff;border-radius:10px;border:1px solid var(--line);font-size:15px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.optin h3{margin:0 0 6px;font-size:17px}.optin details{font-size:13px;color:#4a4540;margin-top:10px}.optin button[disabled]{opacity:.45;cursor:not-allowed}.optin .msg{font-size:15px;margin-top:10px}
+</style></head><body><main>
+<div class="brand">恁老師｜三国志で学ぶ仕事術</div>
+<h1>あなたの命式（めいしき）は、<br>三国志の誰に似ている？</h1>
+<p class="lead">生年月日を入れるだけ。あなたの「日主（にっしゅ）」が三国志の誰に当たるか、そしてその人物が職場でハマりがちな落とし穴がわかります。<br><span class="sub">※日主＝四柱推命で「生まれた日の干（かん）」のこと。命式の中で“あなた自身”を表す一文字です。</span></p>
+<div class="row" id="unlocked" style="display:none"><b>✅ あなたの2027年・完全版が開きました</b>ご自身の生年月日と性別を入れて「診断する」を押すと、下に月ごとの完全版解説と、毎月のスマホ待ち受け画像12枚が表示されます。⚠️ このURLは最初に入力した生年月日にしか対応しません。正確に入力してください。</div>
+<div class="row" id="badlink" style="display:none">このURLは開けませんでした。恁老師からのコメント返信にある元のURLから開き直してください。</div>
+<label>性別</label>
+<div class="sex"><label class="chk"><input type="radio" name="sex" value="male" checked> 男性</label><label class="chk"><input type="radio" name="sex" value="female"> 女性</label></div>
+<label for="d">生年月日（西暦）</label>
+<input id="d" type="date" lang="ja" min="1930-01-01" max="2015-12-31" value="1990-01-01">
+<label class="chk"><input id="late" type="checkbox"> 夜11時以降に生まれた<span class="sub">（四柱推命では23時から翌日扱い）</span></label>
+<button id="go">診断する</button>
+<section id="out" aria-live="polite">
+<div class="stem" id="stem"></div><div class="who" id="who"></div>
+<div class="row"><b>あなたが似ているところ</b><span id="like"></span></div>
+<div class="row"><b>この人物が職場でハマりがちな落とし穴</b><span id="trap"></span></div>
+<div class="row"><b>じゃあ、どうすればいい？</b><span id="do"></span></div>
+<div class="row" id="sharebox"><b>あなたのキャラクターカード（シェア用）</b><img id="shareimg" alt="あなたの三国志キャラクターカード" style="width:100%;max-width:360px;display:block;margin:8px auto;border-radius:12px"><button id="sharebtn" type="button">シェア／写真に保存</button><span style="display:block;font-size:13px;opacity:.8;margin-top:6px">ボタンが反応しないときは：画像を長押し →「“写真”に保存」して、X や LINE でシェアしてください。</span></div>
+<div class="hook"><b>ここまでは、あなたの「日主」だけ。</b><br>2027年のあなたの仕事運・金運、そして気をつけたい同僚のタイプは？ 月ごとの完全版解説＋毎月のスマホ待ち受け12枚を、<b style="display:inline">先着1000名さま無料</b>でお試しいただけます。YouTube「恁老師」チャンネルを登録して、どの動画でもいいのでコメント欄に「三国」と書き込んでください。あなた専用のURLを返信でお届けします。
+<a class="btn" id="buy" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTubeでチャンネル登録＋「三国」とコメント</a></div>
+<section id="full"></section>
+<div id="optinHost"></div>
+<p class="note">無料診断は、お使いのスマホの中だけで計算し、どこにも送信しません（完全版を開くときだけ、計算のために生年月日と性別をサーバーに送ります）。『演義』とあるのは小説『三国志演義』のエピソードで、正史ではありません。占いは娯楽としてお楽しみください。</p>
+</section>
+<p class="note">三国志の解説動画：YouTube「恁老師」</p>
+</main>
+<script>
+// s653-ja：日本語ページ専用の設定（Sunny 22638）
+const JA_YT_URL='https://www.youtube.com/'; // TODO(s653-ja)：恁老師 日本語チャンネルのURLに差し替え（Sunny が記入）
+const JA_CONTACT='（準備中）'; // TODO(s653-ja)：個人情報の問い合わせ窓口（メールアドレス等）。YouTube には DM がないため必須
+const SHARE_BASE='../share/'; // TODO(s653-ja)：日本語版カード画像ができたら '../share-ja/' 等に差し替え（ファイル名は 甲-男強.jpg と同じ規則）
+const NL_API='https://joestudio.cloud/nl-unlock-26aff3de/';
+const KAN={甲:'きのえ',乙:'きのと',丙:'ひのえ',丁:'ひのと',戊:'つちのえ',己:'つちのと',庚:'かのえ',辛:'かのと',壬:'みずのえ',癸:'みずのと'};
+// 待ち受け画像（wallpaper.js）の日本語文字。未設定の中国語ページは従来どおり
+window.SANGUO_WP_I18N={
+ font:'-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif',
+ base:'../wp/',
+ imgKey:function(card){return card.zh||card.who;},
+ line1:function(m,r){var t=r.career.tag==='change'?'異動の気配。実績を整理':r.money.tag==='wealth'?'お金の話は数字で切り出す':r.people.tag==='noble'?'引き立て月。先輩を誘おう':r.people.tag==='rival'?'競争月。仕事は記録に残す':r.money.tag==='spend'?'出費多め。先に貯める':'基本を固めて、着実に';return '2027年'+m+'月　'+t;},
+ line2:function(card){return '恁老師｜私は「'+card.who+'」タイプ';},
+ note:'iPhone：画像を長押し →「“写真”に保存」→ 写真アプリから壁紙に設定',
+ alt:function(m){return '2027年'+m+'月の待ち受け画像';},
+ dl:function(m){return m+'月を保存';}
+};
+</script>
+<script src="../lunar.js"></script>
+<script src="../strength.js"></script>
+<script src="../wallpaper.js"></script>
+<script>
+document.getElementById('buy').href=JA_YT_URL;
+// 30枚のキャラクター（中国語版 C と同じキー・同じ人物。zh＝中国語名：待ち受け画像の対応に使う）。直訳ではなく日本の会社員向けに書き直し
+const C={
+"甲|男強":{wx:"木",zh:"劉備",who:"劉備",like:"あなたの武器は資源ではなく、「この人についていきたい」と思わせる力。三顧の礼のように、自分から頭を下げられる人です。",trap:"義理に厚すぎて、仲間に何かあると状況が見えなくなる：関羽が討たれると、諫めを聞かずに呉へ攻め込み、夷陵の大火で国力の大半を失いました。",do:"情は人に、判断は数字に。頭に血がのぼった日の決断は、ひと晩寝かせてからハンコを。"},
+"乙|男強":{wx:"木",zh:"孫權",who:"孫権",like:"守りがうまく、人の使い方もうまい。父と兄から引き継いだ“会社”を、さらに大きくできる人です。",trap:"今あるものを守りたい気持ちが強く、肝心なときに迷う：赤壁の前、重臣たちが降伏を唱えるなか、剣で机の角を斬り落とすまで腹を決められませんでした。",do:"大事なことは、先に「譲れない一線」を決める。決めたら、もう会議で蒸し返さない。"},
+"丙|男強":{wx:"火",zh:"關羽",who:"関羽",like:"能力が高く、存在感も大きい。一人で前線を丸ごと背負える人です。",trap:"おごり：呉を見下し、同僚ともうまくいかず、油断から荊州を失って麦城へ敗走しました。",do:"実力は出世させてくれる。人望は居場所を残してくれる。見下している相手にこそ、礼儀を一つ足しておきましょう。"},
+"丁|男強":{wx:"火",zh:"諸葛亮",who:"諸葛亮",like:"細部を最後の一手まで考え抜く、みんなが頼りにしている人です。",trap:"何でも自分で抱え込む：杖打ち二十回以上の処罰まで自ら目を通し、ついには五丈原で力尽きました。",do:"仕事を手放せるのが本当の実力。ずっと手放せずにいる仕事を一つ選んで、今週ほかの人に任せてみましょう。"},
+"戊|男強":{wx:"土",zh:"曹操",who:"曹操",like:"現実的で決断が早く、役に立つ人材なら出自を問わず迎え入れる人です。",trap:"疑い深く、大口を叩きがち：赤壁では自信満々のまま、つなぎ合わせた船団を焼かれて大敗。「夢の中で人を斬る」ほどの猜疑心に、周りは良い報告しかしなくなりました。",do:"あなたに「ノー」と言える人を一人そばに置く。そして、言われても根に持たないこと。"},
+"己|男強":{wx:"土",zh:"魯肅",who:"魯粛",like:"社内でいちばん調整がうまく、自分が損をかぶってでも話をまとめる人です。",trap:"“いい人”を続けすぎて都合よく使われる：荊州を劉備に貸し、何度返還を求めてものらりくらりとかわされ、戻れば「弱腰だ」と言われました。",do:"善意には契約をセットで。手を貸す前に「いつ、どう返すか」をはっきりさせましょう。"},
+"庚|男強":{wx:"金",zh:"呂布",who:"呂布",like:"戦闘力は最強、反応も速い。いちばん難しい局面でも、出ていけばひっくり返せる人です。",trap:"目先の損得しか見ない：白門楼で曹操に降ろうとしたものの、劉備に「丁原と董卓のことをお忘れか」と旧主を裏切った過去を突かれ、最後のチャンスを失いました。",do:"どれだけ強くても、長く賭けてもらえる人であること。引き受ける前によく考え、引き受けたら寝返らない。"},
+"辛|男強":{wx:"金",zh:"周瑜",who:"周瑜",like:"頭が切れてセンスがよく、何でも最高の形に仕上げたい人です。",trap:"比べられて負けるのが許せない：『演義』では孔明に何度も手柄をさらわれ、血を吐くほど悔しがって「既に瑜を生みて、何ぞ亮を生むや」と嘆きました。",do:"ライバルは隣の誰かではなく、昨日の自分。比べる力を、作品づくりに回しましょう。"},
+"壬|男強":{wx:"水",zh:"司馬懿",who:"司馬懿",like:"落ち着いていて、先が見える。最後に勝つのは、たいていあなたです。",trap:"我慢が長すぎて、野心がないと思われる：仮病も屈辱ものみ込み、孔明から女物の服を送られて辱められても平然と受け取り、危うく一生軽く見られるところでした。",do:"我慢は性格ではなく戦略。心の中にタイムテーブルを持ち、時が来たら動きましょう。"},
+"癸|男強":{wx:"水",zh:"郭嘉",who:"郭嘉",like:"頭の回転が速く、アイデアが多く、人の心を見抜く。上司がいちばん相談したがる人です。",trap:"頭ばかり使って、体を顧みない：曹操が最も頼りにした軍師は三十八歳で病死。赤壁で敗れた曹操は「奉孝（郭嘉）が生きていれば」と泣きました。",do:"頭はあなたの稼ぐ力、体はあなたの元本。元本を失えば、利回りがいくら高くても意味がありません。"},
+"甲|男弱":{wx:"木",zh:"徐庶",who:"徐庶",like:"主体性がないのではなく、情が深いだけ。誰かの「助けて」のひと言で、進路を変えてしまう人です。",trap:"家族に引っぱられると、自分を後回しにする：程昱が母の筆跡をまねた偽の手紙に呼ばれ、劉備のもとを離れて許昌へ向かいました。",do:"人を助けるのはいい。でも、人生の決定権までは渡さないこと。まず事実を確かめてから、引き受けましょう。"},
+"乙|男弱":{wx:"木",zh:"陸遜",who:"陸遜",like:"慌てて自分を証明しようとしない。軽く見られるほど落ち着いて、盤面を最後まで読み切れる人です。",trap:"我慢強すぎて、同僚に「策がない」と思われがち：夷陵では諸将に出撃をせかされても、蜀軍が疲れきるまで待ってから火を放ちました。",do:"落ち着くのはいい。でも、黙り込まないこと。判断と期限と「動く条件」を、先に口にしましょう。"},
+"丙|男弱":{wx:"火",zh:"張飛",who:"張飛",like:"まっすぐで、速くて、身内を守る。切羽詰まったときほど、真っ先に突っ込める人です。",trap:"カッとなると、プレッシャーを部下にぶつける：日ごろから部下を鞭打ち、出陣前に部下の范彊・張達に寝首をかかれました。",do:"先に仕事を片づけ、それから気持ちを片づける。進行を急がせたいなら、足すのは人と時間。怒りではありません。"},
+"丁|男弱":{wx:"火",zh:"龐統",who:"龐統",like:"中身がないのではなく、小さな舞台ではあなたの頭が収まりきらないだけです。",trap:"仕事が小さいと、やる気をなくす：耒陽の県令になっても政務を放り出し、免職されてから初めて実力が知られました。",do:"小さな課題を見事に仕上げてから、大きな課題を取りにいく。実力を見せるにも、まず提出物が要ります。"},
+"戊|男弱":{wx:"土",zh:"袁紹",who:"袁紹",like:"手元のリソースが豊富で、各方面の有能な人の意見にも、ちゃんと耳を傾けられる人です。",trap:"意見が多すぎて決められない：官渡の戦いの前に沮授の持久戦案を退け、兵糧庫の烏巣を焼かれて全軍が総崩れになりました。",do:"全員の賛成を待たない。判断基準を三つ決めて、期限が来たら選ぶ。選んだら責任を持つ。"},
+"己|男弱":{wx:"土",zh:"劉禪",who:"劉禅",like:"何でも自分が強くなくていい。専門家に席を譲れるのも、立派な実力です。",trap:"身内を信じすぎて、警報を切ってしまう：姜維が魏への備えを上奏したのに、側近の黄皓は巫女のお告げを信じて握りつぶしました。",do:"任せることは、放っておくことではない。月に一度は自分で悪い知らせに目を通し、耳ざわりのいい人の話だけを聞かないこと。"},
+"庚|男弱":{wx:"金",zh:"趙雲",who:"趙雲",like:"頼れる、ぶれない、任されたことは必ずやり遂げる。長坂坡で単騎、主君の子を救い出したような人です。",trap:"控えめすぎて、手柄を他人に持っていかれる：生涯の功績は大きいのに、受けた位はいつも誰かの後ろでした。",do:"やったことは口に出す。月に一度、片づけた仕事を数字で上司に報告しましょう。"},
+"辛|男弱":{wx:"金",zh:"馬謖",who:"馬謖",like:"飲み込みが早く、話がうまい。難題にぶつかっても、まず筋の通った理屈を語れる人です。",trap:"「わかる」と「できる」を取り違える：街亭を守るのに水場を捨てて山上に陣取り、副将・王平の忠告も聞かず、水を断たれて部隊は崩れました。",do:"大事な任務は、まず小さく試す。現場の数字が合わないなら、企画書に恋をしないこと。"},
+"壬|男弱":{wx:"水",zh:"賈詡",who:"賈詡",like:"風向きを読むのがうまく、自分とチームの逃げ道を残しておける人です。",trap:"保険をかけすぎて、立場が読めない：曹操に後継ぎを誰にすべきか問われても、問い詰められるまで黙っていました。",do:"保留してもいい。でも期限を決める。大事な会議では、どの案を支持するのかをはっきり言いましょう。"},
+"癸|男弱":{wx:"水",zh:"楊修",who:"楊修",like:"頭の回転が速く、みんながまだ問題文を読んでいるうちに、もう答えを言い終えている人です。",trap:"言い当てるのが早すぎて、上司に「先を越された」と思わせる：「鶏肋」という合言葉が出るや、真っ先に皆に撤退の荷造りをさせました。",do:"わかっても、先に答えない。「ひとつ提案してもいいですか」と添えるだけで、賢さが味方になります。"},
+"甲|女":{wx:"木",zh:"步練師",who:"歩練師",like:"ポジションを奪いにいかなくても、人がついてくる。周りの人が一緒に認められるよう、本気で動ける人です。",trap:"いつも人を持ち上げて、自分の立場は後回し：周りの女性たちを何度も推薦し、自分の皇后の位は十年以上決まりませんでした。",do:"人を立てるのは素敵なこと。でも一度は、自分の希望も口にして。手柄をみんなの記憶だけに任せないこと。"},
+"乙|女":{wx:"木",zh:"大喬",who:"大喬",like:"穏やかだけれど、弱くはない。場が乱れるほど、自分の足でしっかり立てる人です。",trap:"合わせることに慣れすぎて、誰かの“脚注”になってしまう：皖城が落ちて孫策に嫁ぎ、史書に残ったのはたった一行でした。",do:"場を支えるだけで終わらないで。会議が終わる前に、自分の選択と名前をはっきり出しましょう。"},
+"丙|女":{wx:"火",zh:"孫尚香",who:"孫尚香",like:"好きなものは好きと言い、やると決めたらやる。みんながまだ様子見のうちに、もう一歩目を踏み出している人です。",trap:"勢いが強すぎて、相手に先に身構えられる：劉備は奥の間に入るたび、刀を持った百人あまりの侍女を見て、いつも内心びくびくしていました。",do:"刀はしまわなくていい。刃先を問題のほうに向けて。最初にひと言「私たちは同じチーム」と添えましょう。"},
+"丁|女":{wx:"火",zh:"黃月英",who:"黄月英",like:"真ん中には立たないけれど、いちばん難しい仕事を裏で片づけている人です。",trap:"才能が、他人の名義にされやすい：三顧の礼は孔明の話ばかりで、彼女には出番すらありません。",do:"誰かが名前を入れてくれるのを待たないで。提出するときは、やり方と成果を一緒に記録に残しましょう。"},
+"戊|女":{wx:"土",zh:"祝融夫人",who:"祝融夫人",like:"豪快で、ことを背負える。チームが乱れたとき、真っ先に前線に立つのがあなたです。",trap:"何でも自分で出ていくと、相手のペースにはまる：蜀の張嶷・馬忠を捕らえたあと、敵を追って罠に落ちました。",do:"戦えることと、毎回戦うことは違います。「この戦い、私でなければだめ？」と先に自分に聞きましょう。"},
+"己|女":{wx:"土",zh:"糜夫人",who:"糜夫人",like:"いつもまずチーム全体を気づかい、いちばん混乱したときにも、大事なものを最後まで守る人です。",trap:"自分を犠牲にしすぎて、助けを求めない：長坂坡で幼い阿斗を趙雲に託し、自らは井戸に身を投げました。",do:"いなくなることを、責任の取り方にしないで。何かあったらまず人を呼び、引き継いでから、どこまで背負うか決めましょう。"},
+"庚|女":{wx:"金",zh:"王異",who:"王異",like:"見た目は静かでも、譲れない一線では誰より強い。仲間の足元もしっかり固められる人です。",trap:"どんなにつらくても、飲み込んでしまう：馬超に息子を人質に取られても、夫・趙昂を助けて冀城を守り抜き、その代償を自分で背負いました。",do:"耐えられると証明するだけで終わらないで。代償を先に口にして、仲間と一緒に選び、一緒に背負いましょう。"},
+"辛|女":{wx:"金",zh:"小喬",who:"小喬",like:"センスがよく、場もわきまえている。あなたが前に出ると、場の空気が自然と整います。",trap:"“看板”や交渉材料にされがち：赤壁の前、孔明は「曹操は銅雀台に二喬を迎えるつもりだ」と持ち出し、わざと周瑜を怒らせました。",do:"自分の価値を、他人に決めさせないで。見た目だけでなく、どの問題を解決したのかを自分から伝えましょう。"},
+"壬|女":{wx:"水",zh:"貂蟬",who:"貂蝉",like:"人の心が読めて、ひと言をいつ言うべきかもわかっている人です。",trap:"全体のためを考えすぎて、他人の戦場まで引き受けてしまう：王允に頼まれ、董卓と呂布の間を立ち回って「連環の計」を演じきりました。",do:"まず「これは私の戦いか」を問う。リスクが全部自分にかかるなら、先にリソースと退路を交渉しましょう。"},
+"癸|女":{wx:"水",zh:"蔡文姬",who:"蔡文姫",like:"才気と記憶力があり、ほかの人が落とした細部を、いつも丸ごと拾い直せる人です。",trap:"覚えているぶん、昔のことを背負い続けやすい：異国の地での別れの悲しみを、十八の調べの詩「胡笳十八拍」に詠みました。",do:"覚えているのは、自分を縛るためではありません。経験を「やり方」に書き直して人に渡したら、あとは手放しましょう。"}
+};
+// s653：任意のメール登録（中国語ページと同じ部品・同じ送信形式。lang:'ja' は将来の振り分け用で、現行サーバーは保存しない）
+function showOptin(){
+  const host=document.getElementById('optinHost'); if(!host||host.firstChild) return;
+  host.innerHTML='<form class="hook optin" id="optin" novalidate><h3>毎月1日に、その月の三国志待ち受けを受け取りませんか？</h3>'
+   +'<label for="oe" style="margin-top:6px">メールアドレス（任意）</label><input id="oe" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">'
+   +'<div class="hp" aria-hidden="true"><label>ウェブサイト<input id="ow" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>'
+   +'<label class="chk"><input id="oa" type="checkbox"> 下記「個人情報の取り扱い」に同意します</label>'
+   +'<button id="ob" type="submit" disabled>メールアドレスを登録</button><div class="msg" id="om" aria-live="polite"></div>'
+   +'<details><summary>個人情報の取り扱い（個人情報保護法に基づく利用目的のお知らせ）</summary>'
+   +'<p>取り扱う事業者：恁老師（三国志×仕事術）。運営者は台湾にいます。<br>'
+   +'いただく情報：メールアドレス（専用URLから開いた場合は、そのURLにひもづくアカウント名も）。<br>'
+   +'利用目的：毎月の待ち受け画像と、恁老師の新しい動画・コンテンツのお知らせをメールでお送りするため。これ以外の目的には使いません。<br>'
+   +'第三者への提供：しません（法令に基づく場合を除く）。<br>'
+   +'保管場所：運営者が契約するクラウドサーバー（日本国外）。<br>'
+   +'保存期間：配信停止・削除のご依頼をいただくまで。<br>'
+   +'あなたの権利：利用目的の通知、開示、訂正・追加・削除、利用停止・消去をいつでも請求できます。お問い合わせ先：'+JA_CONTACT+'<br>'
+   +'入力は任意です。登録しなくても、すべての結果をご覧いただけます。</p></details></form>';
+  const f=document.getElementById('optin'), e=document.getElementById('oe'), a=document.getElementById('oa'), b=document.getElementById('ob'), m=document.getElementById('om');
+  const sync=()=>{b.disabled=!a.checked;}; a.onchange=sync; sync();
+  f.onsubmit=async function(ev){
+    ev.preventDefault(); if(!a.checked) return;
+    const v=e.value.trim(); if(!e.checkValidity()||!v){m.textContent='正しいメールアドレスを入力してください。';return;}
+    b.disabled=true;
+    try{
+      const r=await fetch(NL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'email',e:v,agree:true,website:document.getElementById('ow').value,u:NLU?NLU.u:'',k:NLU?NLU.k:'',lang:'ja'})});
+      if(!r.ok) throw 0;
+      f.innerHTML='<div class="msg">登録しました。毎月1日にお届けします。</div>';
+    }catch(x){m.textContent='ただいま接続できません。少し時間をおいてお試しください。';sync();}
+  };
+}
+function cardKey(g,ec,sex){return g+(sex==='female'?'|女':'|男'+(SANGUO_STRENGTH(ec).strong?'強':'弱'));}
+document.getElementById('go').onclick=function(){
+  const v=document.getElementById('d').value; if(!v) return;
+  let [y,m,d]=v.split('-').map(Number);
+  let s=Solar.fromYmd(y,m,d); if(document.getElementById('late').checked) s=s.next(1);
+  const ec=s.getLunar().getEightChar(), g=ec.getDayGan(), sex=document.querySelector('input[name=sex]:checked').value;
+  const key=cardKey(g,ec,sex), c=C[key]; if(!c) return;
+  document.getElementById('stem').textContent='あなたの日主：'+g+'（'+KAN[g]+'）・五行は「'+c.wx+'」';
+  document.getElementById('who').textContent=c.who;
+  for(const k of ['like','trap','do']) document.getElementById(k).textContent=c[k];
+  const si=document.getElementById('shareimg'); si.src=SHARE_BASE+encodeURIComponent(key.replace('|','-'))+'.jpg'; si.dataset.name=c.who;
+  const o=document.getElementById('out'); o.style.display='block'; o.scrollIntoView({behavior:'smooth'});
+  const L=document.getElementById('late').checked?'1':'0';
+  if(NLU) nlFetch(v,sex,L,c);
+  showOptin();
+};
+document.getElementById('sharebtn').onclick=async function(){
+  const si=document.getElementById('shareimg');
+  try{const blob=await (await fetch(si.src)).blob();const f=new File([blob],'nlaoshi-'+(si.dataset.name||'card')+'.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'私は「'+si.dataset.name+'」タイプでした｜YouTube「恁老師」の三国志診断'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  window.open(si.src,'_blank');
+};
+let NLU=null;
+async function nlFetch(v,sex,L,c){
+  const f=document.getElementById('full'); f.style.display='block'; f.innerHTML='<div class="row">完全版を計算しています…</div>';
+  try{
+    const r=await fetch(NL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:NLU.u,k:NLU.k,d:v,s:sex,l:L,lang:'ja',card:{who:c.who,like:c.like,trap:c.trap,do:c.do}})});
+    const j=await r.json();
+    if(!r.ok){f.innerHTML='<div class="row">'+(j.err==='bound'?'このURLは、最初に入力した生年月日ですでに開かれています。最初に入力した生年月日と性別を入れ直してください。':j.err==='badlink'?'このURLは開けませんでした。恁老師からのコメント返信にある元のURLから開き直してください。':'ただいま接続できません。少し時間をおいてもう一度お試しください。')+'</div>';return;}
+    f.innerHTML=j.html; document.getElementById('buy').parentNode.style.display='none';
+    const wp=document.createElement('section');wp.id='wp';wp.innerHTML='<h3>あなたの2027年・毎月の待ち受け画像</h3>';f.appendChild(wp);
+    SANGUO_WALLPAPERS(j.fo,{who:c.who,zh:c.zh,like:c.like,trap:c.trap,do:c.do},wp);showOptin();
+  }catch(e){f.innerHTML='<div class="row">ただいま接続できません。少し時間をおいてもう一度お試しください。</div>';}
+}
+(function(){
+  const q=new URLSearchParams(location.search), d=q.get('d'), sx=q.get('s'), L=q.get('l')||'0', k=q.get('k'), u=q.get('u');
+  if(u&&k){NLU={u:u,k:k};document.getElementById('unlocked').style.display='block';return;}
+  if(d&&sx&&!k){document.getElementById('d').value=d;const r=document.querySelector('input[name=sex][value='+sx+']');if(r)r.checked=true;document.getElementById('late').checked=(L==='1');document.getElementById('go').click();}
+})();
+</script></body></html>
