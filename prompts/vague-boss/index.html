@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主管丟模糊需求的 ChatGPT 指令｜恁老師</title>
+<style>
+:root{--bg:#fff;--ink:#1c1c1e;--grey:#606064;--acc:#b07828;--box:#f6f3ee}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0c0b;--ink:#f5f0e6;--grey:#aaa09a;--acc:#e8c478;--box:#1d1916}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+main{max-width:680px;margin:0 auto;padding:32px 16px 64px}
+.brand{color:var(--grey);font-size:14px} h1{font-size:26px;margin:8px 0 4px} .bar{width:72px;height:5px;background:var(--acc);margin-bottom:20px}
+pre{white-space:pre-wrap;background:var(--box);padding:18px;border-radius:10px;font-family:inherit;font-size:16px}
+button{font:inherit;font-size:17px;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 20px;min-height:44px;cursor:pointer;width:100%}
+p.note{color:var(--grey)}
+</style></head><body><main>
+<div class="brand">恁老師｜三國職場</div>
+<h1>主管丟來一句「你看著辦」？</h1><div class="bar"></div>
+<p>整段複製，貼進 ChatGPT（Gemini、Claude 也可以）。它會先問你 5 題，答完再幫你寫回主管的話。</p>
+<button id="c" onclick="navigator.clipboard.writeText(document.getElementById('p').innerText).then(()=>{this.textContent='已複製，去貼給 ChatGPT 吧'})">一鍵複製整段指令</button>
+<pre id="p">你是一位在公司待很久、很會做人的學長姐，專門幫我把主管的模糊需求問清楚。
+
+規則：在你給任何建議之前，先一題一題問我下面 5 題，每次只問一題，等我回答完再問下一題。
+1. 主管的原話是什麼？（請我照抄給你）
+2. 他最後想看到的是什麼？一份報告、一個數字，還是要他做一個決定？
+3. 期限是什麼時候？如果他只說「盡快」，幫我記下來這是沒講清楚的地方。
+4. 做完誰會看？只有主管，還是會往上交給他的主管？
+5. 我手上現在有什麼資料？卡在哪一步？
+
+5 題都問完之後，請幫我寫：
+A. 一段回覆主管的話（50 字以內）：把我理解的目標、期限、交付形式講一次，請他確認。
+B. 我還不確定、需要當面問他的 2 個問題，語氣要客氣，不能像在質疑他。
+C. 今天下班前我能先交出去的「最小版本」是什麼，讓他先看方向。
+
+語氣：像自己人在提醒，不要官腔，不要條列一大堆道理。</pre>
+<p class="note">為什麼要先問：主管丟模糊需求，通常不是故意刁難，是他自己也還沒想清楚。先問清楚要什麼、什麼時候、給誰看，就不會做了三天才發現方向錯了。</p>
+</main></body></html>
